@@ -48,7 +48,7 @@ export function joursEnStock(vehicule, aujourdHui) {
 /**
  * Compte les colis par statut. Exemple : { en_stock: 3, livre: 1 }
  */
-export function compterParStatut(liste) {
+/*export function compterParStatut(liste) {
   var res = {};
   for (var i = 0; i < liste.length; i++) {
     if (res[liste[i].statut] == undefined) {
@@ -56,5 +56,19 @@ export function compterParStatut(liste) {
     }
     res[liste[i].statut] = res[liste[i].statut] + 1;
   }
-  return res;
+  return res;*/
+  export function compterParStatut(listeVehicules) {
+  var nombreParStatut = {};
+
+  for (var index = 0; index < listeVehicules.length; index++) {
+    if (nombreParStatut[listeVehicules[index].statut] == undefined) {
+      nombreParStatut[listeVehicules[index].statut] = 0;
+    }
+
+    nombreParStatut[listeVehicules[index].statut] =
+      nombreParStatut[listeVehicules[index].statut] + 1;
+  }
+
+  return nombreParStatut;
 }
+

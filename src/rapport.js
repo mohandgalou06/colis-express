@@ -37,9 +37,9 @@ export function genererRapport(d, j, entrepot) {
   // const anciens = d.filter((c) => c.statut === "livre");
   // tmp += "Livrés : " + anciens.length + "\n";
   tmp += "Répartition par statut :\n";
-  const s = {};
+  var s = {};
   for (var k = 0; k < d.length; k++) {
-    if (s[d[k].statut] === undefined) s[d[k].statut] = 0;
+    if (s[d[k].statut] == undefined) s[d[k].statut] = 0;
     s[d[k].statut]++;
   }
   for (const st of ["en_stock", "en_livraison", "livre", "retour"]) {
