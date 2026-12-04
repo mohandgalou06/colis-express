@@ -1,5 +1,12 @@
-// Partie 3 · personne C
-// Le comportement attendu est décrit dans l'énoncé (partie 3).
+import { filtrerParStatut } from "./stock.js";
+import { calculerPrix } from "./tarifs.js";
+
 export function valeurDuStock(liste) {
-  throw new Error("valeurDuStock : à implémenter");
+  const colisEnStock = filtrerParStatut(liste, "en_stock");
+  const valeurTotale = colisEnStock.reduce(
+    (total, colis) => total + calculerPrix(colis),
+    0,
+  );
+
+  return Math.round(valeurTotale * 100) / 100;
 }
