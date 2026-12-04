@@ -1,4 +1,5 @@
 import { getColisLivres } from "./stock.js";
+import { calculerPrix } from "./tarifs.js";
 
 // Génère le rapport de stock
 export function genererRapport(colis, dateRapport, nomEntrepot) {
@@ -21,12 +22,7 @@ export function genererRapport(colis, dateRapport, nomEntrepot) {
 
   let valeurExpedition = 0;
   for (const colisCourant of colisEnStock) {
-    let tarifExpedition;
-    if (colisCourant.poids < 2) tarifExpedition = 4.9;
-    else if (colisCourant.poids < 10) tarifExpedition = 8.9;
-    else tarifExpedition = 14.9;
-    if (colisCourant.priorite === "express") tarifExpedition *= 1.5;
-    valeurExpedition += tarifExpedition;
+    valeurExpedition += calculerPrix(colisCourant);
   }
   rapport += `Valeur d'expédition estimée : ${valeurExpedition.toFixed(2)} €\n`;
 
