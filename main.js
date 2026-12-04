@@ -7,7 +7,7 @@ import { calculerPrix } from "./src/tarifs.js";
 import { colisPourVille } from "./src/villes.js";
 import { valeurDuStock } from "./src/valeur.js";
 
-import { colisEnRetard } from "./src/retards.js";
+
 const AUJOURDHUI = "2026-12-04";
 const colis_en_retard =  colisEnRetard(colis,AUJOURDHUI,10);
 console.log("Colis en retard :", colis_en_retard);
