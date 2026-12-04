@@ -1,7 +1,9 @@
 import { colis, ENTREPOT } from "./data/colis.js";
 import { genererRapport } from "./src/rapport.js";
+import { rechercherColis } from "./src/recherche.js";
 import { trouverColis } from "./src/stock.js";
 import { calculerPrix } from "./src/tarifs.js";
+import { valeurDuStock } from "./src/valeur.js";
 
 const AUJOURDHUI = "2026-12-04";
 
@@ -13,3 +15,13 @@ console.log("Prix d'envoi :", recherche ? calculerPrix(recherche) : "colis intro
 
 // === Nouvelles fonctionnalités ===
 // Partie 3 : chaque fonctionnalité affiche ici son résultat.
+
+// Fonctionnalité : valeur du stock  somme des prix d’envoi des colis en stock, recherche valeurDuStock(colis)
+console.log("Valeur du stock :", valeurDuStock(colis));
+
+// Fonctionnalité : recherche dans le nom du destinataire ou la ville, sans distinction de casse.
+console.log(
+  "Recherche VILLEURBANNE :",
+  rechercherColis(colis, "VILLEURBANNE").map((colisTrouve) => colisTrouve.id),
+);
+
