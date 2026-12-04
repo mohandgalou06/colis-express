@@ -12,3 +12,13 @@ Répartition par statut :
   en_livraison : 4
   livre : 3
   retour : 2
+
+Recherche CX-1015 : {
+  id: 'CX-1015',
+  destinataire: { nom: 'Lefèvre', ville: 'Lyon' },
+  poids: 3.1,
+  priorite: 'standard',
+  statut: 'en_stock',
+  dateArrivee: '2026-11-27'
+}
+Prix d'envoi : 8.9
