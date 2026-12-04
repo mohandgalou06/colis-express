@@ -2,7 +2,7 @@
  * Renvoie le colis qui porte cet identifiant, ou undefined s'il n'existe pas.
  */
 export function trouverColis(liste, id) {
-  return liste.find((c) => { c.id === id; });
+  return liste.find((c) => { return c.id === id; })
 }
 
 /**
@@ -10,8 +10,8 @@ export function trouverColis(liste, id) {
  */
 export const filtrerParStatut = (liste, statut) => liste.filter((c) => c.statut === statut);
 
-export function getColisLivres(liste) {
-  return liste.filter((c) => c.statut === "en_stock");
+export function getColisLivres(liste,nom) {
+  return liste.filter((c) => c.statut === "en_stock" && c.destinataire.nom === nom);
 }
 
 /**
@@ -31,9 +31,18 @@ export function poidsTotal(liste) {
  * Renvoie le nombre de jours entiers passés depuis l'arrivée du colis.
  * aujourdHui est une date au format "AAAA-MM-JJ".
  */
-export function joursEnStock(c, aujourdHui) {
+/*export function joursEnStock(c, aujourdHui) {
   const ms = new Date(aujourdHui) - new Date(c.dateArrivee);
   return Math.floor(ms / (1000 * 60 * 60 * 24));
+}*/
+
+export function joursEnStock(vehicule, aujourdHui) {
+  const differenceEnMillisecondes =
+    new Date(aujourdHui) - new Date(vehicule.dateArrivee);
+
+  return Math.floor(
+    differenceEnMillisecondes / (1000 * 60 * 60 * 24)
+  );
 }
 
 /**
